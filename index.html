@@ -2063,13 +2063,7 @@ const fmtT = tt => { const m = Math.floor(tt / 60), s = tt - m * 60; return m + 
 const fmtTick = (tt, step) => step < 1 ? fmtT(tt) : Math.floor(tt / 60) + ':' + String(Math.round(tt % 60)).padStart(2, '0');
 function updatePlayhead() {
   const ph = $('#tlPh');
-  if (TLZ.z > 1 && S.playing) {
-    const b = $('#tlBody'), inner = $('#tlInner');
-    const x = TLW + (inner.clientWidth - TLW) * (S.t / S.dur);
-    const vis = b.clientWidth - TLW;
-    const maxScroll = Math.max(0, inner.clientWidth - b.clientWidth);
-    b.scrollLeft = clamp(x - TLW - vis / 2, 0, maxScroll);
-  }
+  if (TLZ.z > 1 && S.playing) { const b = $('#tlBody'), x = TLW + ($('#tlInner').clientWidth - TLW) * (S.t / S.dur), vis = b.clientWidth - TLW; if (x < b.scrollLeft + TLW || x > b.scrollLeft + b.clientWidth - 24) b.scrollLeft = Math.max(0, x - TLW - vis * .15); }
   const sb = $('#tlSec'); if (sb) { const on = hasSection(); sb.style.display = on ? 'block' : 'none'; if (on) { sb.style.left = 'calc(' + TLW + 'px + (100% - ' + TLW + 'px) * ' + (TLS.a / S.dur) + ')'; sb.style.width = 'calc((100% - ' + TLW + 'px) * ' + ((TLS.b - TLS.a) / S.dur) + ')'; } }
   if (ph) ph.style.left = 'calc(' + TLW + 'px + (100% - ' + TLW + 'px) * ' + (S.t / S.dur) + ')';
   $('#tlTime').textContent = fmtT(S.t) + ' / ' + fmtT(S.dur);
